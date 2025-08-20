@@ -8,7 +8,8 @@ document.getElementById('questionnaire-form').addEventListener('submit', functio
         qNumbers.forEach(num => {
             const radio = document.querySelector(`input[name="q${num}"]:checked`);
             if (radio) {
-                total += parseInt(radio.value, 10);
+                const value = parseInt(radio.value, 10);
+                total += (6 - value); // 1->5, 2->4, 3->3, 4->2, 5->1
             } else {
                 isComplete = false;
             }
